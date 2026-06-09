@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يوم الصديق 💖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose:    #ff4d8f;
+    --gold:    #ffd700;
+    --deep:    #1a0a2e;
+    --purple:  #6b21a8;
+    --soft:    #ffe4f0;
+    --glow:    #ff80b5;
+  }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--deep);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ── ENTRY SCREEN ── */
+  #entry {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, #2d0a4e 0%, #0d0018 100%);
+    z-index: 100;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .stars-bg {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(0.8); }
+    to   { opacity: 1;   transform: scale(1.2); }
+  }
+
+  .entry-badge {
+    background: linear-gradient(135deg, #ff4d8f, #a855f7);
+    color: white;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    padding: .4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .entry-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: white;
+    line-height: 1.3;
+    margin-bottom: .5rem;
+    text-shadow: 0 0 30px rgba(255,77,143,.6);
+  }
+
+  .entry-sub {
+    color: rgba(255,255,255,.5);
+    font-size: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  #btn-enter {
+    position: relative;
+    background: linear-gradient(135deg, #ff4d8f 0%, #a855f7 100%);
+    color: white;
+    border: none;
+    padding: 1.1rem 3rem;
+    border-radius: 3rem;
+    font-size: 1.2rem;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(255,77,143,.5), 0 0 60px rgba(168,85,247,.3);
+    transition: transform .2s, box-shadow .2s;
+    overflow: hidden;
+  }
+  #btn-enter::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.25), transparent);
+    border-radius: inherit;
+  }
+  #btn-enter:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 50px rgba(255,77,143,.8), 0 0 80px rgba(168,85,247,.5);
+  }
+  #btn-enter:active { transform: scale(.97); }
+
+  .pulse-ring {
+    position: absolute; inset: -8px;
+    border: 2px solid rgba(255,77,143,.5);
+    border-radius: 3rem;
+    animation: pulseRing 1.8s ease-out infinite;
+  }
+  @keyframes pulseRing {
+    0%   { transform: scale(1);   opacity: .7; }
+    100% { transform: scale(1.15); opacity: 0; }
+  }
+
+  /* ── MAIN SCREEN ── */
+  #main {
+    display: none;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #2d0a4e 0%, #0d0018 60%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* floating hearts */
+  .heart-float {
+    position: fixed;
+    font-size: var(--s);
+    animation: floatUp var(--d) linear infinite;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+    left: var(--l);
+    bottom: -60px;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+    10%  { opacity: .8; }
+    90%  { opacity: .4; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* I LOVE YOU burst */
+  #love-burst {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .love-word {
+    position: absolute;
+    font-family: 'Amiri', serif;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 0 20px var(--rose), 0 0 40px var(--glow);
+    opacity: 0;
+    animation: loveBurst 4s ease-out forwards;
+    white-space: nowrap;
+  }
+  @keyframes loveBurst {
+    0%   { transform: translate(var(--tx), var(--ty)) scale(.3) rotate(var(--r)); opacity: 0; }
+    20%  { opacity: 1; }
+    60%  { opacity: .9; }
+    100% { transform: translate(calc(var(--tx)*2.5), calc(var(--ty)*2.5)) scale(1.4) rotate(calc(var(--r)*1.5)); opacity: 0; }
+  }
+
+  /* ── CARD ── */
+  .card-wrap {
+    perspective: 1200px;
+    padding: 2rem 1rem 1rem;
+    display: flex; justify-content: center;
+    position: relative; z-index: 10;
+  }
+  .card-3d {
+    background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+    border: 1px solid rgba(255,77,143,.3);
+    border-radius: 2rem;
+    padding: 2.5rem 2rem;
+    max-width: 600px; width: 100%;
+    backdrop-filter: blur(20px);
+    box-shadow:
+      0 30px 60px rgba(0,0,0,.5),
+      0 0 40px rgba(255,77,143,.15),
+      inset 0 1px 0 rgba(255,255,255,.15);
+    transform-style: preserve-3d;
+    animation: cardFloat 5s ease-in-out infinite alternate;
+    position: relative;
+  }
+  @keyframes cardFloat {
+    from { transform: rotateX(2deg) rotateY(-2deg) translateY(0); }
+    to   { transform: rotateX(-2deg) rotateY(2deg) translateY(-12px); }
+  }
+
+  .card-shimmer {
+    position: absolute; inset: 0;
+    border-radius: 2rem;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.06) 50%, transparent 60%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes shimmer {
+    0%,100% { background-position: 200% 0; }
+    50%      { background-position: -200% 0; }
+  }
+
+  .day-label {
+    text-align: center;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: .85;
+  }
+
+  .headline {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: white;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: .5rem;
+    text-shadow: 0 0 20px rgba(255,77,143,.4);
+  }
+
+  .tagline {
+    text-align: center;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--glow);
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+
+  .divider {
+    display: flex; align-items: center; gap: .8rem;
+    margin: 1.5rem 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,77,143,.5), transparent); }
+  .divider-icon { color: var(--rose); font-size: 1.2rem; }
+
+  /* ── POETRY BLOCK ── */
+  .poetry-block {
+    background: linear-gradient(135deg, rgba(255,77,143,.08), rgba(168,85,247,.08));
+    border: 1px solid rgba(255,77,143,.2);
+    border-radius: 1.2rem;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .poetry-block::before {
+    content: '"';
+    position: absolute; top: -10px; right: 15px;
+    font-family: 'Amiri', serif;
+    font-size: 6rem;
+    color: rgba(255,77,143,.1);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .poet-name {
+    font-size: .8rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: .1em;
+    margin-bottom: .8rem;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .poet-name::before { content: '✦'; font-size: .7rem; }
+
+  .verse {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1rem, 2.8vw, 1.2rem);
+    color: rgba(255,255,255,.9);
+    line-height: 2;
+    text-align: right;
+    overflow: hidden;
+  }
+
+  .verse-line {
+    display: block;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity .5s, transform .5s;
+  }
+  .verse-line.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .second-block .poetry-block {
+    background: linear-gradient(135deg, rgba(168,85,247,.1), rgba(255,77,143,.06));
+    border-color: rgba(168,85,247,.25);
+  }
+
+  /* ── HEART DIVIDER ── */
+  .heart-row {
+    display: flex; justify-content: center; gap: .6rem;
+    margin: 1.5rem 0;
+  }
+  .hr-heart {
+    font-size: 1.4rem;
+    animation: heartBeat 1.2s ease-in-out infinite;
+  }
+  .hr-heart:nth-child(2) { animation-delay: .15s; }
+  .hr-heart:nth-child(3) { animation-delay: .3s; }
+  @keyframes heartBeat {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.3); }
+  }
+
+  /* ── MUSIC INDICATOR ── */
+  .music-bar {
+    display: flex; align-items: center; justify-content: center; gap: .5rem;
+    margin-top: 1.5rem;
+    padding: .7rem 1.2rem;
+    background: rgba(255,77,143,.1);
+    border-radius: 2rem;
+    border: 1px solid rgba(255,77,143,.2);
+  }
+  .music-bar span { color: rgba(255,255,255,.6); font-size: .85rem; }
+  .eq { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+  .eq-bar {
+    width: 3px; background: var(--rose); border-radius: 2px;
+    animation: eqAnim var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes eqAnim {
+    from { height: 3px; } to { height: 14px; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .card-3d { padding: 1.8rem 1.2rem; }
+    .headline { font-size: 1.4rem; }
+    .verse { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ ENTRY SCREEN ═══════════════ -->
+<section id="entry">
+  <div class="stars-bg" id="stars"></div>
+
+  <div class="entry-badge">💝 يوم الصديق العالمي</div>
+
+  <h1 class="entry-title">لك وحدك<br>هذا اليوم</h1>
+  <p class="entry-sub">رسالة خاصة تنتظرك …</p>
+
+  <button id="btn-enter" onclick="openMain()">
+    <div class="pulse-ring"></div>
+    اضغط هنا ياروحي 🌹
+  </button>
+</section>
+
+<!-- ═══════════════ MAIN SCREEN ═══════════════ -->
+<section id="main">
+  <!-- floating hearts container -->
+  <div id="hearts-container"></div>
+  <!-- I LOVE YOU burst -->
+  <div id="love-burst"></div>
+
+  <div class="card-wrap">
+    <div class="card-3d">
+      <div class="card-shimmer"></div>
+
+      <div class="day-label">✦ يوم الصديق العالمي ✦</div>
+
+      <h2 class="headline">اليوم يوم الصديق …<br>بس أنت ما صديقي 💖</h2>
+      <p class="tagline">أنت أكثر، أنت حبيبي</p>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-icon">♥</div>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- BLOCK 1 -->
+      <div class="poetry-block">
+        <div class="poet-name">حسين الغزال يقول</div>
+        <div class="verse" id="verse1">
+          <span class="verse-line">بين نارين اني صاير، اوف اوف،</span>
+          <span class="verse-line">مشكله بس انت بعيوني اشوف،</span>
+          <span class="verse-line">اله اذب كلبي حتى اكدر اعوف،</span>
+          <span class="verse-line">صعبه ابدل شعره من شعرج بالوف.</span>
+        </div>
+      </div>
+
+      <div class="heart-row">
+        <span class="hr-heart">💗</span>
+        <span class="hr-heart">💓</span>
+        <span class="hr-heart">💗</span>
+      </div>
+
+      <!-- BLOCK 2 -->
+      <div class="second-block">
+        <div class="poetry-block">
+          <div class="poet-name">وشيقولك</div>
+          <div class="verse" id="verse2">
+            <span class="verse-line">مالوك على غيرك بس عليك افصال…</span>
+            <span class="verse-line">اذوبن بيك جن بيدك مسويني</span>
+            <span class="verse-line">اصبّر الروح بسمك من يضكها الشوگ…</span>
+            <span class="verse-line">وأبرد من جمر طاريك يجويني</span>
+            <span class="verse-line">ولأن رسمك بنصها وخفت لا تنباگ…</span>
+            <span class="verse-line">شبگتك برمشي وخيطت عيني.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- music bar -->
+      <div class="music-bar">
+        <div class="eq">
+          <div class="eq-bar" style="--d:.5s"></div>
+          <div class="eq-bar" style="--d:.7s"></div>
+          <div class="eq-bar" style="--d:.4s"></div>
+          <div class="eq-bar" style="--d:.6s"></div>
+          <div class="eq-bar" style="--d:.8s"></div>
+        </div>
+        <span>🎵 تشغيل الأغنية …</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<audio id="bg-music" loop>
+  <source src="https://files.catbox.moe/4e0gj7.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ── STARS ── */
+(function(){
+  const c = document.getElementById('stars');
+  for(let i=0;i<120;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random()*2.5+.5;
+    s.style.cssText = `
+      width:${sz}px;height:${sz}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      --d:${Math.random()*3+1.5}s;
+      animation-delay:${Math.random()*3}s;
+    `;
+    c.appendChild(s);
+  }
+})();
+
+/* ── OPEN MAIN ── */
+function openMain(){
+  // play music
+  const mus = document.getElementById('bg-music');
+  mus.play().catch(()=>{});
+
+  // hide entry
+  document.getElementById('entry').style.transition = 'opacity .7s';
+  document.getElementById('entry').style.opacity = '0';
+  setTimeout(()=>{
+    document.getElementById('entry').style.display = 'none';
+    document.getElementById('main').style.display = 'block';
+
+    // trigger sequence
+    spawnHearts();
+    burstLoveWords();
+    setTimeout(revealVerses, 600);
+  }, 700);
+}
+
+/* ── FLOATING HEARTS ── */
+function spawnHearts(){
+  const container = document.getElementById('hearts-container');
+  const emojis = ['💖','💗','💓','💞','💝','❤️','🌹','✨'];
+  for(let i=0;i<18;i++){
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    const sz = Math.random()*1.4+.8;
+    h.style.cssText = `
+      --s:${sz}rem;
+      --d:${Math.random()*6+5}s;
+      --l:${Math.random()*95}vw;
+      animation-delay:${Math.random()*8}s;
+    `;
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    container.appendChild(h);
+  }
+}
+
+/* ── I LOVE YOU BURST ── */
+function burstLoveWords(){
+  const burst = document.getElementById('love-burst');
+  const words = ['I LOVE YOU 💖','أحبك كثيراً 💗','I LOVE YOU ✨','أنت كل شيء 💝','I LOVE YOU 🌹','أحبك 💓'];
+  words.forEach((w,i)=>{
+    const el = document.createElement('div');
+    el.className = 'love-word';
+    const angle  = (i/words.length)*Math.PI*2;
+    const dist   = 120 + Math.random()*80;
+    const tx = Math.cos(angle)*dist;
+    const ty = Math.sin(angle)*dist;
+    const rot = (Math.random()-0.5)*40;
+    const sz  = 1.1 + Math.random()*.7;
+    el.style.cssText = `
+      --tx:${tx}px;--ty:${ty}px;--r:${rot}deg;
+      font-size:${sz}rem;
+      animation-delay:${i*0.18}s;
+    `;
+    el.textContent = w;
+    burst.appendChild(el);
+  });
+  // repeat
+  setTimeout(()=>{
+    burst.innerHTML='';
+    burstLoveWords();
+  }, 5000);
+}
+
+/* ── REVEAL VERSES ── */
+function revealVerses(){
+  const allLines = document.querySelectorAll('.verse-line');
+  allLines.forEach((l,i)=>{
+    setTimeout(()=>l.classList.add('visible'), i*220);
+  });
+}
+</script>
+</body>
+</html>
